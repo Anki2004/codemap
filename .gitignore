@@ -1,0 +1,9 @@
+/bin/
+*.exe
+*.out
+node_modules/
+extension/out/
+.vscode-test/
+LEARNING.md
+WEEK1.md
+file.txt

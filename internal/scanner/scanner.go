@@ -68,6 +68,7 @@ var ignoredDirs = map[string]bool{
 	"build":        true,
 	".idea":        true,
 	".vscode":      true,
+	"testdata":     true, // Go convention: fixtures, often a different module
 }
 
 // languages maps a file extension to a language name.

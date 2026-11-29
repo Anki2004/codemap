@@ -6,6 +6,8 @@ Helps new engineers understand an unfamiliar codebase, fast.
 (languages, largest files, later: dependency graph, git hotspots, entry points).
 A thin VS Code extension (TypeScript) shows that map in a sidebar.
 
+> Status: early scaffold. See the roadmap below.
+
 ## Quick start
 
 ```bash

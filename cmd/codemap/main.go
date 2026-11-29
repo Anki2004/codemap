@@ -4,6 +4,7 @@
 //
 //	codemap scan [--json] [--top N] [--ext go,py] [--no-gitignore] <path>
 //	codemap tree [--ext go,py] [--no-gitignore] <path>
+//	codemap graph [--json|--dot] [--top N] [--ext go,py] [--no-gitignore] <path>
 package main
 
 import (
@@ -31,6 +32,8 @@ func main() {
 		err = runScan(os.Args[2:])
 	case "tree":
 		err = runTree(os.Args[2:])
+	case "graph":
+		err = runGraph(os.Args[2:])
 	default:
 		usage()
 		os.Exit(2)
@@ -44,7 +47,8 @@ func main() {
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   codemap scan [--json] [--top N] [--ext go,py] [--no-gitignore] <path>
-  codemap tree [--ext go,py] [--no-gitignore] <path>`)
+  codemap tree [--ext go,py] [--no-gitignore] <path>
+  codemap graph [--json|--dot] [--top N] [--ext go,py] [--no-gitignore] <path>`)
 }
 
 // filterFlags are shared by every command that scans a repo.

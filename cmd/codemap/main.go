@@ -2,9 +2,9 @@
 //
 // Usage:
 //
-//	codemap scan [--json] [--top N] [--ext go,py] [--no-gitignore] <path>
-//	codemap tree [--ext go,py] [--no-gitignore] <path>
-//	codemap graph [--json|--dot] [--top N] [--ext go,py] [--no-gitignore] <path>
+//	codemap scan [--json] [--top N] [--ext go,py] [--workers N] [--no-gitignore] <path>
+//	codemap tree [--ext go,py] [--workers N] [--no-gitignore] <path>
+//	codemap graph [--json|--dot] [--top N] [--ext go,py] [--workers N] [--no-gitignore] <path>
 package main
 
 import (
@@ -13,7 +13,9 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
+	"time"
 
 	"github.com/Anki2004/codemap/internal/gitignore"
 	"github.com/Anki2004/codemap/internal/scanner"
@@ -46,27 +48,29 @@ func main() {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
-  codemap scan [--json] [--top N] [--ext go,py] [--no-gitignore] <path>
-  codemap tree [--ext go,py] [--no-gitignore] <path>
-  codemap graph [--json|--dot] [--top N] [--ext go,py] [--no-gitignore] <path>`)
+  codemap scan [--json] [--top N] [--ext go,py] [--workers N] [--no-gitignore] <path>
+  codemap tree [--ext go,py] [--workers N] [--no-gitignore] <path>
+  codemap graph [--json|--dot] [--top N] [--ext go,py] [--workers N] [--no-gitignore] <path>`)
 }
 
 // filterFlags are shared by every command that scans a repo.
 type filterFlags struct {
 	ext         *string
 	noGitignore *bool
+	workers     *int
 }
 
 func addFilterFlags(fs *flag.FlagSet) filterFlags {
 	return filterFlags{
 		ext:         fs.String("ext", "", "only include these extensions, comma-separated (e.g. go,py)"),
 		noGitignore: fs.Bool("no-gitignore", false, "do not apply the repo's .gitignore"),
+		workers:     fs.Int("workers", 0, "parallel workers (0 = one per CPU, 1 = sequential)"),
 	}
 }
 
 // options turns the parsed flags into scanner.Options for the given root.
 func (f filterFlags) options(root string) (scanner.Options, error) {
-	opts := scanner.Options{Exts: scanner.ParseExts(*f.ext)}
+	opts := scanner.Options{Exts: scanner.ParseExts(*f.ext), Workers: *f.workers}
 	if !*f.noGitignore {
 		m, err := gitignore.Load(filepath.Join(root, ".gitignore"))
 		if err != nil {
@@ -93,10 +97,14 @@ func runScan(args []string) error {
 	if err != nil {
 		return err
 	}
+	start := time.Now()
 	res, err := scanner.Scan(root, opts)
 	if err != nil {
 		return err
 	}
+	// Timing goes to stderr so --json output on stdout stays machine-readable.
+	fmt.Fprintf(os.Stderr, "scanned %d files in %v (workers=%d)\n",
+		len(res.Files), time.Since(start).Round(time.Millisecond), effectiveWorkers(opts.Workers))
 
 	if *asJSON {
 		enc := json.NewEncoder(os.Stdout)
@@ -138,6 +146,14 @@ func runTree(args []string) error {
 	}
 	fmt.Print(tree.Build(filepath.Base(abs), paths).Render())
 	return nil
+}
+
+// effectiveWorkers reports how many workers a scan with the given setting uses.
+func effectiveWorkers(n int) int {
+	if n <= 0 {
+		return runtime.NumCPU()
+	}
+	return n
 }
 
 func printSummary(res *scanner.Result, top int) {

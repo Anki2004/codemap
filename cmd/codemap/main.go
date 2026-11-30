@@ -5,6 +5,9 @@
 //	codemap scan [--json] [--top N] [--ext go,py] [--workers N] [--no-gitignore] <path>
 //	codemap tree [--ext go,py] [--workers N] [--no-gitignore] <path>
 //	codemap graph [--json|--dot] [--top N] [--ext go,py] [--workers N] [--no-gitignore] <path>
+//	codemap hotspots [--top N] [--since "1 year ago"] [--ext go,py] [--no-gitignore] <path>
+//	codemap map [--top N] [--since "1 year ago"] [--ext go,py] [--no-gitignore] <path>
+//	codemap serve [--port N] [--token T] [--since "1 year ago"] [--ext go,py] <path>
 package main
 
 import (
@@ -36,6 +39,12 @@ func main() {
 		err = runTree(os.Args[2:])
 	case "graph":
 		err = runGraph(os.Args[2:])
+	case "map":
+		err = runMap(os.Args[2:])
+	case "hotspots":
+		err = runHotspots(os.Args[2:])
+	case "serve":
+		err = runServe(os.Args[2:])
 	default:
 		usage()
 		os.Exit(2)
@@ -50,7 +59,10 @@ func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   codemap scan [--json] [--top N] [--ext go,py] [--workers N] [--no-gitignore] <path>
   codemap tree [--ext go,py] [--workers N] [--no-gitignore] <path>
-  codemap graph [--json|--dot] [--top N] [--ext go,py] [--workers N] [--no-gitignore] <path>`)
+  codemap graph [--json|--dot] [--top N] [--ext go,py] [--workers N] [--no-gitignore] <path>
+  codemap hotspots [--top N] [--since "1 year ago"] [--ext go,py] [--no-gitignore] <path>
+  codemap map [--top N] [--since "1 year ago"] [--ext go,py] [--no-gitignore] <path>
+  codemap serve [--port N] [--token T] [--since "1 year ago"] [--ext go,py] <path>`)
 }
 
 // filterFlags are shared by every command that scans a repo.

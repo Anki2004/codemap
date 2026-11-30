@@ -196,6 +196,12 @@ func collect(root string, opts Options) ([]candidate, error) {
 			return nil
 		}
 
+		// Only regular files: skip symlinks, sockets, devices. A symlink could
+		// point outside the repo, and we must never read (or later serve) that.
+		if !d.Type().IsRegular() {
+			return nil
+		}
+
 		lang := DetectLanguage(d.Name())
 		if lang == "" {
 			return nil // skip unknown file types

@@ -1,0 +1,15 @@
+{"q": "Who should I ask about internal/scanner?", "intent": "owners"}
+{"q": "Who owns the gitignore module?", "intent": "owners"}
+{"q": "Who are the main contributors?", "intent": "owners"}
+{"q": "Which files are the hotspots?", "intent": "hotspots"}
+{"q": "What are the riskiest files to change?", "intent": "hotspots"}
+{"q": "Where should I start reading?", "intent": "entry_points"}
+{"q": "What are the entry points?", "intent": "entry_points"}
+{"q": "What does internal/server depend on?", "intent": "dependencies"}
+{"q": "Which modules are used by the scanner?", "intent": "dependencies"}
+{"q": "Give me an overview of the architecture", "intent": "overview"}
+{"q": "How does the scanner count lines?", "intent": "search"}
+{"q": "Who wrote countLines?", "intent": "search"}
+{"q": "How does the app start up?", "intent": "search"}
+{"q": "How are imports parsed?", "intent": "search"}
+{"q": "Why is the server bound to localhost?", "intent": "search"}

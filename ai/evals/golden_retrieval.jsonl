@@ -1,0 +1,20 @@
+{"q": "where are .gitignore patterns parsed and matched", "expect": ["internal/gitignore/gitignore.go"]}
+{"q": "how does the worker pool count lines in parallel", "expect": ["internal/scanner/scanner.go"]}
+{"q": "how are Python imports extracted from source", "expect": ["internal/parser/python.go"]}
+{"q": "how are JavaScript require and import statements found", "expect": ["internal/parser/js.go"]}
+{"q": "how does the server check the bearer token", "expect": ["internal/server/server.go"]}
+{"q": "what prevents path traversal when serving a file", "expect": ["internal/server/server.go"]}
+{"q": "how is git log output parsed into per-file stats", "expect": ["internal/gitstats/gitstats.go"]}
+{"q": "how is the hotspot score computed", "expect": ["internal/gitstats/gitstats.go"]}
+{"q": "how is a directory tree rendered with box drawing characters", "expect": ["internal/tree/tree.go"]}
+{"q": "which command prints the hotspots table", "expect": ["cmd/codemap/mapcmd.go"]}
+{"q": "how are entry points detected from file names", "expect": ["internal/graph/graph.go"]}
+{"q": "how does the resolver map a Python relative import to a directory", "expect": ["internal/graph/graph.go"]}
+{"q": "how does the serve command print the port and shut down on ctrl+c", "expect": ["cmd/codemap/servecmd.go"]}
+{"q": "why are symlinks skipped when scanning", "expect": ["internal/scanner/scanner.go"]}
+{"q": "how is the RepoMap built by combining scan, graph and git", "expect": ["internal/model/model.go"]}
+{"q": "how are Go imports parsed", "expect": ["internal/parser/golang.go"]}
+{"q": "how is the language of a file detected from its extension", "expect": ["internal/scanner/scanner.go"]}
+{"q": "what does the Parser interface require", "expect": ["internal/parser/parser.go"]}
+{"q": "how does the test helper create a git repo with commits by different authors", "expect": ["internal/testutil/gitrepo.go"]}
+{"q": "how are dependency graph edges rendered as graphviz dot", "expect": ["internal/graph/graph.go"]}

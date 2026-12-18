@@ -1,0 +1,124 @@
+{
+  "name": "codemap",
+  "displayName": "codemap",
+  "description": "Understand an unfamiliar codebase fast: a reading path, git hotspots, a module map and an \"ask the codebase\" box.",
+  "version": "0.1.0",
+  "publisher": "anki2004",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Visualization"],
+  "main": "./out/src/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "codemap", "title": "codemap", "icon": "media/codemap.svg" }
+      ]
+    },
+    "views": {
+      "codemap": [
+        { "id": "codemap.start", "name": "Start here" },
+        { "id": "codemap.hotspots", "name": "Hotspots" },
+        { "id": "codemap.modules", "name": "Modules" }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "codemap.start",
+        "contents": "codemap is not running.\n[Start codemap](command:codemap.start)",
+        "when": "!codemap.running && workspaceFolderCount > 0"
+      },
+      {
+        "view": "codemap.start",
+        "contents": "Open a folder to map it.\n[Open Folder](command:vscode.openFolder)",
+        "when": "workspaceFolderCount == 0"
+      }
+    ],
+    "commands": [
+      { "command": "codemap.start", "title": "codemap: Start", "icon": "$(play)" },
+      { "command": "codemap.stop", "title": "codemap: Stop", "icon": "$(debug-stop)" },
+      { "command": "codemap.refresh", "title": "codemap: Refresh map", "icon": "$(refresh)" },
+      { "command": "codemap.ask", "title": "codemap: Ask the codebase", "icon": "$(comment-discussion)" },
+      { "command": "codemap.showLog", "title": "codemap: Show log" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "codemap.ask", "when": "view == codemap.start", "group": "navigation@1" },
+        { "command": "codemap.refresh", "when": "view == codemap.start && codemap.running", "group": "navigation@2" },
+        { "command": "codemap.stop", "when": "view == codemap.start && codemap.running", "group": "navigation@3" }
+      ]
+    },
+    "configuration": {
+      "title": "codemap",
+      "properties": {
+        "codemap.autostart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the codemap engine when the codemap sidebar is first opened."
+        },
+        "codemap.binaryPath": {
+          "type": "string",
+          "default": "codemap",
+          "description": "The codemap Go binary. Build it with `go install ./cmd/codemap` (it lands in your GOPATH/bin) or give the full path."
+        },
+        "codemap.extensions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["go", "py", "ts", "js"],
+          "description": "File extensions to scan."
+        },
+        "codemap.port": {
+          "type": "number",
+          "default": 0,
+          "description": "Port for the Go engine. 0 picks a free port."
+        },
+        "codemap.ai.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable \"Ask the codebase\". Needs codemap.ai.directory or codemap.ai.url."
+        },
+        "codemap.ai.directory": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the codemap `ai` folder. When set, the extension starts the Python service for you."
+        },
+        "codemap.ai.python": {
+          "type": "string",
+          "default": "python",
+          "description": "Python executable that has the codemap_ai requirements installed (for example the one inside ai/.venv)."
+        },
+        "codemap.ai.url": {
+          "type": "string",
+          "default": "",
+          "description": "Use an already running Python service instead of starting one, for example http://127.0.0.1:8000."
+        },
+        "codemap.ai.token": {
+          "type": "string",
+          "default": "",
+          "description": "Bearer token for the service in codemap.ai.url (CODEMAP_AI_TOKEN). Not needed when the extension starts the service."
+        },
+        "codemap.ai.embedder": {
+          "type": "string",
+          "default": "",
+          "description": "Sets CODEMAP_EMBEDDER for the service the extension starts: none, hash:<dim>, or st:<model>. Empty keeps your environment's value."
+        },
+        "codemap.ai.llmModel": {
+          "type": "string",
+          "default": "",
+          "description": "Sets CODEMAP_LLM_MODEL for the service the extension starts, for example qwen2.5-coder:3b. Empty keeps your environment's value."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "tsc -p . && node scripts/test.js",
+    "package": "tsc -p . && npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.3"
+  }
+}

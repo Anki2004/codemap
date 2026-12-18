@@ -18,3 +18,4 @@
 {"q": "what does the Parser interface require", "expect": ["internal/parser/parser.go"]}
 {"q": "how does the test helper create a git repo with commits by different authors", "expect": ["internal/testutil/gitrepo.go"]}
 {"q": "how are dependency graph edges rendered as graphviz dot", "expect": ["internal/graph/graph.go"]}
+{"q": "how does routing work?",  "expect":["internal/tree/tree.go"]}
